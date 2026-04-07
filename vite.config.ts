@@ -21,9 +21,13 @@ export default defineConfig(({mode}) => {
       emptyOutDir: true,
     },
     server: {
-      // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modifyâfile watching is disabled to prevent flickering during agent edits.
-      hmr: process.env.DISABLE_HMR !== 'true',
+      host: true,
+      port: 5173,
+      strictPort: true,
+      allowedHosts: [".github.dev", ".app.github.dev"], // Разрешаем хосты GitHub
+      hmr: {
+        clientPort: 443 // Важно для работы через HTTPS в Codespaces
+      }
     },
   };
 });
